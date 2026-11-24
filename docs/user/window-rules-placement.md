@@ -27,6 +27,7 @@ default_floating_size = { width = 0.5, height = 0.6 }
 | `default_scrolling_column_order` | integer                            | Order inside a named scrolling column.                            |
 | `default_column_display`         | `"normal"` or `"tabbed"`           | Show the column the window opens in stacked or as tabs.           |
 | `default_fullscreen`             | bool                               | Open fullscreen.                                                  |
+| `default_windowed_fullscreen`    | bool                               | Open told it is fullscreen while keeping its tile, like [`window-toggle-windowed-fullscreen`](window-states.md#maximize-and-fullscreen), even without a client request (unlike [`windowed_fullscreen`](window-rules-behavior.md#fullscreen-inside-a-window)). `default_fullscreen` wins. |
 | `default_maximize`               | bool                               | Open maximized within the layout's gaps.                          |
 | `default_maximize_to_edges`      | bool                               | Open maximized without gaps, struts, or borders.                  |
 | `default_focused`                | bool                               | Override whether the new window takes focus.                      |
