@@ -564,6 +564,14 @@ namespace umbriel {
     if (placed && rule.defaultFullscreen && *rule.defaultFullscreen) {
       setFullscreen(true, FullscreenExitLayout::Immediate, focusOnMap);
     }
+    // Real fullscreen, from a rule or the client, wins over windowed fullscreen.
+    if (placed
+        && rule.defaultWindowedFullscreen
+        && *rule.defaultWindowedFullscreen
+        && !scheduledFullscreen()
+        && !m_windowedFullscreen) {
+      setWindowedFullscreen(true);
+    }
 
     if (placed) {
       settleOpeningAloneState();
@@ -1125,6 +1133,11 @@ namespace umbriel {
       }
       const bool wantFullscreen =
           (clientFullscreen && !wantWindowedFullscreen) || rule.defaultFullscreen.value_or(false);
+      // default_windowed_fullscreen opens told it is fullscreen even without a client request: the first buffer
+      // already draws the fullscreen interface, while the box stays the tile's or floating one.
+      if (!wantFullscreen && !openingInScratchpad && rule.defaultWindowedFullscreen.value_or(false)) {
+        wantWindowedFullscreen = true;
+      }
       const bool layoutMaximizeToEdges =
           (target != nullptr ? target->layoutConfig().clientMaximize : config().layout.clientMaximize)
           == ClientMaximize::Edges;
@@ -1154,7 +1167,6 @@ namespace umbriel {
       if (wantWindowedFullscreen) {
         setWindowedFullscreen(true);
       }
-
       if (wantFullscreen) {
         if (reconfigureOpeningState && m_toplevel != nullptr) {
           // A late XDG request must save the pending floating size before replacing it with the output size.
